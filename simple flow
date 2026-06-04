@@ -1,0 +1,5 @@
+OpenSearch → detects
+Python → decides
+ServiceNow → approves (if needed)
+OpenShift → scales pods
+OpenStack → scales nodes
