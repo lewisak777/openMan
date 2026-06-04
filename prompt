@@ -1,0 +1,98 @@
+Design an enterprise-grade self-healing automation platform for OpenSearch running on OpenShift and OpenStack.
+
+Requirements:
+
+1. OpenSearch continuously monitors cluster health and performance metrics, including:
+
+   * CPU utilization
+   * JVM heap utilization
+   * Search latency
+   * Indexing latency
+   * Queue depth
+   * Disk utilization
+   * Cluster health status
+
+2. When a configurable threshold is exceeded for a defined duration (for example, CPU > 85% for 15 minutes), OpenSearch Alerting generates a webhook event and sends it to a Python-based automation service.
+
+3. The Python automation service must:
+
+   * Receive and validate the alert.
+   * Prevent duplicate remediation actions.
+   * Log all actions for audit purposes.
+   * Determine the appropriate remediation strategy.
+
+4. The automation service must integrate with OpenStack APIs and perform one or more of the following actions:
+
+   * Add OpenSearch nodes.
+   * Increase compute capacity.
+   * Scale OpenShift worker nodes.
+   * Resize infrastructure resources when appropriate.
+
+5. After remediation, the automation service must:
+
+   * Wait for a configurable stabilization period.
+   * Re-query OpenSearch metrics.
+   * Validate that the threshold violation has been resolved.
+   * Compare before-and-after metrics.
+   * Confirm that cluster health has returned to acceptable operational levels.
+
+6. If validation succeeds:
+
+   * Create a ServiceNow Change Request via REST API.
+   * Populate the ticket with:
+
+     * Timestamp
+     * Triggering metric
+     * Threshold value
+     * Actual value detected
+     * Remediation action performed
+     * Before and after metrics
+     * Validation results
+     * Automation execution details
+   * Send an email notification to stakeholders explaining:
+
+     * What triggered the remediation
+     * Why the action was required
+     * What changes were made
+     * Validation results
+     * ServiceNow ticket number
+     * Current system status
+
+7. If validation fails:
+
+   * Create a ServiceNow Incident.
+   * Assign appropriate severity.
+   * Include remediation attempt details.
+   * Send escalation emails.
+   * Optionally trigger additional remediation workflows.
+
+8. Implement a workflow state machine with states:
+
+   * ALERT_RECEIVED
+   * VALIDATING_ALERT
+   * SCALING
+   * WAITING_FOR_STABILIZATION
+   * VALIDATING_RESULTS
+   * SUCCESS
+   * CHANGE_CREATED
+   * EMAIL_SENT
+   * FAILED
+   * INCIDENT_CREATED
+   * ESCALATED
+
+9. Provide:
+
+   * Detailed architecture diagram
+   * Python reference implementation
+   * OpenSearch Alerting configuration examples
+   * OpenStack SDK integration examples
+   * ServiceNow REST API integration examples
+   * Email notification templates
+   * Error handling and rollback strategies
+   * Security considerations
+   * Audit logging design
+   * Deployment architecture for OpenShift
+   * High availability and disaster recovery recommendations
+
+Goal:
+Create a fully automated, auditable, enterprise self-healing platform that detects OpenSearch performance issues, performs automated remediation through OpenStack, validates the outcome, documents the change in ServiceNow, and notifies stakeholders with complete operational transparency.
