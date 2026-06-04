@@ -1,0 +1,22 @@
+Enterprise Version
+
+For OpenShift/OpenStack environments, many teams implement this with:
+
+OpenSearch Alerting
+Python FastAPI service
+OpenStack SDK
+ServiceNow REST API
+Microsoft Graph API (email)
+Redis/PostgreSQL for workflow state
+Prometheus/OpenSearch validation checks
+
+That gives you a fully automated process where:
+
+OpenSearch detects a problem.
+Python scales infrastructure.
+Metrics are rechecked.
+ServiceNow documents the change.
+Email notifies stakeholders.
+Escalation occurs automatically if the remediation did not solve the issue.
+
+This is a very common AIOps/self-healing pattern in large enterprise environments.
