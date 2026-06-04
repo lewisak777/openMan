@@ -1,0 +1,27 @@
+Clean separation of responsibility
+OpenSearch = detection + evidence
+
+Use it for:
+
+Threshold detection (CPU, heap, latency, etc.)
+Alert generation
+Storing metrics before/after remediation
+Correlating events (“what happened?”)
+
+Think of it as:
+
+“What is wrong, and did it improve?”
+
+ServiceNow = governance + approval + audit
+
+Use it for:
+
+Change requests
+Approvals (CAB / manager / auto-approval rules)
+Compliance record
+Incident linkage
+Audit trail for “who allowed this change”
+
+Think of it as:
+
+“Are we allowed to do this change, and who approved it?”
