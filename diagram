@@ -1,0 +1,80 @@
++---------------------------------------------------+
+|                   Operations Team                 |
+|                                                   |
+| Receives Email Notifications                      |
+| Reviews ServiceNow Changes/Incidents              |
++-------------------------+-------------------------+
+                          |
+                          v
++---------------------------------------------------+
+|                    ServiceNow                     |
+|                                                   |
+| Change Requests                                  |
+| Incident Creation                                |
+| Audit Trail                                      |
++-------------------------^-------------------------+
+                          |
+                          |
++---------------------------------------------------+
+|              Automation Platform                  |
+|                (Python/FastAPI)                   |
+|                                                   |
+| • Receives OpenSearch Webhooks                    |
+| • Evaluates Thresholds                            |
+| • Executes Scaling Actions                        |
+| • Performs Validation Checks                      |
+| • Creates ServiceNow Tickets                      |
+| • Sends Email Notifications                       |
++-----------+--------------------+------------------+
+            |                    |
+            |                    |
+            v                    v
++-------------------+    +-------------------------+
+|     OpenSearch    |    |     Email Platform      |
+|                   |    | (M365 / SMTP Gateway)   |
+| • Metrics         |    |                         |
+| • Alerting        |    | Notification Delivery   |
+| • Health Checks   |    +-------------------------+
++---------+---------+
+          |
+          |
+          v
++---------------------------------------------------+
+|               OpenShift / Kubernetes              |
+|                                                   |
+| OpenSearch Pods                                   |
+| Cluster Monitoring                                |
+| Autoscaling Integration                           |
++-------------------------+-------------------------+
+                          |
+                          v
++---------------------------------------------------+
+|                    OpenStack                      |
+|                                                   |
+| Nova (Compute)                                    |
+| Neutron (Networking)                              |
+| Cinder (Storage)                                  |
+|                                                   |
+| Adds Worker Nodes / Resizes Resources             |
++---------------------------------------------------+
+Primary Operational Flow
+OpenSearch detects sustained threshold violation.
+Alerting sends webhook to Python automation service.
+Python calls OpenStack APIs to scale infrastructure.
+Automation waits for stabilization period.
+Automation queries OpenSearch to verify metrics returned to acceptable levels.
+If successful:
+Create ServiceNow Change record.
+Send notification email.
+If unsuccessful:
+Create ServiceNow Incident.
+Send escalation email.
+Optionally trigger additional remediation.
+Key Success Metrics
+CPU < 70%
+JVM Heap < 75%
+Search Latency within SLA
+Index Queue Depth normalized
+Cluster Health = Green
+
+This design provides a fully auditable self-healing workflow with validation, change tracking, and stakeholder notification.
